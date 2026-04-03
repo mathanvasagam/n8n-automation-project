@@ -1,0 +1,182 @@
+{
+  "name": "m_guy",
+  "nodes": [
+    {
+      "parameters": {
+        "chatId": "5515084992",
+        "text": "=Boss message alert!\n{{ $('Gmail Trigger').item.json.From }}\n{{ $('Gmail Trigger').item.json.Subject }}\n\nmessage:{{ $('Filter').item.json.snippet }}\n\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        816,
+        32
+      ],
+      "id": "22afbdd1-8f09-4761-8deb-cebe4f05a1b4",
+      "name": "Send a text message",
+      "webhookId": "b19b17ab-4e9f-4a08-9dcf-f8b3b596c555",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "retryOnFail": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "wLGaajlnHIdGJylf",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a010455a-a7de-4412-96aa-acf1fa53c37e",
+              "leftValue": "={{ ($json.Subject  + \" \" + $json.snippet).toLowerCase() }}",
+              "rightValue": "interview",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b497ce4b-9cea-4056-a022-60fd7dc8700d",
+              "leftValue": "={{ ($json.Subject  + \" \" + $json.snippet).toLowerCase() }}",
+              "rightValue": "assessment",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "89d2defe-3d16-4a21-8de7-458b239313be",
+              "leftValue": "={{ ($json.Subject  + \" \" + $json.snippet).toLowerCase() }}",
+              "rightValue": "meeting",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "759c60a2-23d0-4072-9d72-4c931da57f15",
+              "leftValue": "={{ ($json.Subject  + \" \" + $json.snippet).toLowerCase() }}",
+              "rightValue": "mock test",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "5bae604c-3e39-43ad-8ebb-1e3e387d3fe9",
+              "leftValue": "={{ ($json.Subject  + \" \" + $json.snippet).toLowerCase() }}",
+              "rightValue": "shortlist",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        496,
+        16
+      ],
+      "id": "dca96652-4fe3-48d3-8aed-cd65fe47eb86",
+      "name": "Filter",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 5,
+              "unit": "minutes"
+            }
+          ]
+        },
+        "filters": {
+          "includeSpamTrash": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        0
+      ],
+      "id": "8da411fd-4af6-4394-aea1-7314ea55e729",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TGTPU3gQVK6sgyok",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "844bfb76-ccf1-46e8-a189-2673cdbea568",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ead367fcdd9216ab9f5e2aed894643a3f3024c7a072f85875c2200458d84bed"
+  },
+  "id": "gZ1acwFjyc5mivPy",
+  "tags": [
+    {
+      "updatedAt": "2026-04-03T06:02:24.612Z",
+      "createdAt": "2026-04-03T06:02:24.612Z",
+      "id": "QsgcCaUBGdD13XIj",
+      "name": "mailchecker"
+    }
+  ]
+}
